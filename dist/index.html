@@ -1,45 +1,22 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>INTENT — Instruction testing lab</title>
-<link rel=stylesheet href="app.css">
-<header><div class="wrap bar"><div class=brand><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5040da"/><path d="M7 18H12C20 18 16 9 24 9H28M12 18C20 18 16 27 24 27H28" fill="none" stroke="white" stroke-width="3"/><circle cx="26" cy="18" r="2.5" fill="#bee971"/></svg>INTENT</div><span class=sub>Instruction testing lab</span><div class=space></div><small class=local>● &nbsp; Browser mode</small><button id=help>How it works</button></div></header>
-<nav class="wrap tabs" aria-label="Lab tools"><button data-pane="challenge">Quick challenge</button><button data-pane="review">Review instructions</button><button data-pane="sheet">Test rows</button><button data-pane="rank">Rank &amp; filter</button></nav>
-<main class=wrap>
-<div id=challenge class=pane>
-<section class=hero><div><span class=eyebrow>THE 20-SECOND TEST</span><h1>Would you stop at<br>three or five?</h1>
-<p class=prompt>“Review the first five tickets, excluding rejected tickets.”</p>
-<p>Two of the first five are rejected. How many tickets would you hand back?</p>
-<div class=actions><button class=vote data-vote="a">3 &nbsp; Stop at ticket 5</button><button class=vote data-vote="b">5 &nbsp; Keep going</button></div>
-<div id=outcome aria-live=polite></div></div>
-<div class=queue><div class=bar><b>Review queue</b><div class=space></div><small>7 tickets</small></div><div id=tickets></div><small id=legend>Dashed line marks the first five tickets.</small></div></section>
-<div class=features><button data-open="review"><span>01 / CLARIFY</span><b>Check your wording ↗</b>Find unanswered questions in a brief.</button><button data-open="sheet"><span>02 / EXECUTE</span><b>Compare actual rows ↗</b>See both answers on your own table.</button><button id=hiddenDemo><span>03 / STRESS TEST</span><b>Expose a hidden split ↗</b>Swap two rows that make a test pass.</button></div>
-</div>
-<div id=review class=pane hidden>
-<div class=intro><div><h1>What could a reader assume?</h1><p>Check an English brief, resolve open questions and copy a more precise handoff.</p></div></div>
-<div class=twocol><section><h2>Original instruction</h2><label for=brief>Up to 1,200 characters</label><textarea id=brief maxlength=1200 rows=6>Prepare a report of our top performers, excluding employees who joined recently, and share it by Friday.</textarea>
-<div class=actions><button id=analyze class=primary>Review wording →</button><button id=clearBrief>Clear</button></div>
-<p class=muted>Browser review matches phrases to a small English example library. Check suggestions yourself. It can miss issues or flag details you already specified.</p>
-<div id=cloudReview></div></section><section id=questions aria-live=polite></section></div></div>
-<div class=pane id=rank hidden><div class=intro><div><h1>Rank first or filter first?</h1><p>Compare the same scores under two orders of operation. Ties follow input order.</p></div></div>
-<div class=twocol><section><h2>Numeric table</h2><label for=scores>Paste ID and one numeric column, with headers</label><textarea id=scores rows=8>ID,Score
-A,97
-B,82
-C,95
-D,73
-E,91
-F,65</textarea>
-<div class=pair><div><label for=take>Count</label><input type=number id=take value=3 min=1></div><div><label for=dir>Rank by</label><select id=dir><option value=high>Highest first</option><option value=low>Lowest first</option></select></div></div>
-<div class=pair><div><label for=op>Keep</label><select id=op><option value=lt>&lt;</option><option value=le>≤</option><option value=gt>&gt;</option><option value=ge>≥</option></select></div><div><label for=cut>Threshold</label><input id=cut value=95></div></div><button class="primary full" id=scoreRun>Compare ranked rows →</button></section><section id=scored aria-live=polite></section></div></div>
-<div id=sheet class=pane hidden>
-<div class=intro><div><span class=eyebrow>SPREADSHEET LAB &nbsp; / &nbsp; 01</span><h1>One instruction. Which rows?</h1><p>Test two ways to follow the same instruction before handing it to your team.</p></div><button id=reset>↺ &nbsp; Reset example</button></div>
-<div class=layout>
-<aside><section><div class=bar><h2>Test setup</h2><span class=space></span><button id=edit class=link>Paste data</button></div>
-<label for=case>Example</label><select id=case></select>
-<div class=pair><div><label for=count>Row limit</label><input id=count type=number min=1 value=5></div><div><label for=rule>Rule</label><select id=rule><option value=exclude>Exclude</option><option value=only>Keep only</option><option value=unique>Deduplicate</option></select></div></div>
-<label for=value id=field>Value</label><select id=value></select>
-<div class=paper><span class=eyebrow>ORIGINAL INSTRUCTION</span><div id=original></div></div>
-<p id=err role=alert></p><button id=go class="primary full">Run comparison &nbsp; →</button>
-</section>
-<section class=hint><h3>Two rules, no guesswork</h3><p>Both readings run on the same rows. These are deterministic tests, not AI predictions.</p><button class=link id=external>Try a hidden disagreement →</button></section><section hidden id=history></section></aside>
-<div id=out aria-live=polite></div></div>
-</div><footer>INTENT &nbsp; / &nbsp; Aamod Agrawal &nbsp; · &nbsp; Open source, MIT &nbsp; · &nbsp; Session only · refresh to clear</footer>
-</main><dialog id=modal><div class=bar><h2 id=title></h2><span class=space></span><button id=close aria-label=Close>✕</button></div><div id=content></div></dialog>
-<script src=engine.js></script><script src=app.js></script><script src=lab.js></script><script src=reader.js></script><script src=tools.js></script></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INTENT • Clarify a task</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fc;color:#191d39;font:16px/1.5 system-ui,sans-serif}header{background:white;border-bottom:1px solid #dddfee}nav,main{width:min(760px,92%);margin:auto}nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:16px 0;font-weight:800;letter-spacing:2px;font-size:20px}a{color:#493cc1;font-weight:650;text-decoration:none;letter-spacing:0;font-size:15px}nav a,.push{margin-left:auto}main{padding:38px 0}h1{font-size:clamp(29px,5vw,42px);letter-spacing:-.045em;line-height:1.12;margin:0}p{margin:9px 0 20px;color:#545974}section{background:white;border:1px solid #dbdfef;box-shadow:0 5px 16px #26347706;padding:clamp(16px,4vw,26px);border-radius:20px;margin:15px 0}button,input,textarea{font:inherit;border:1px solid #cccfe2;border-radius:11px;padding:11px 15px;color:inherit;background:white}button{cursor:pointer;font-weight:620;font-size:15px}button:hover{background:#edebff;border-color:#594acf}button:focus-visible,a:focus-visible,input:focus,textarea:focus{outline:3px solid #9a97ff}textarea,input{width:100%;display:block;margin:13px 0;resize:vertical}textarea{font-size:18px}small,.tag{font-size:14px;color:#60667f}.tag{color:#5041c2;font-weight:750}h2{font-size:22px;margin:9px 0 6px;line-height:1.3}.primary,.primary:hover{background:#503ddd;color:white;border-color:#503ddd}.primary:hover{background:#3527ac}.choice{background:#f2f0ff;border-color:#ded9ff;color:#4336b2}.selected{box-shadow:inset 0 0 0 2px #503ddd}#output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;color:#171c35;background:#effaf4;border-radius:12px;padding:16px}#hint{margin:5px 0 15px}#note{display:block;margin-top:12px}#question{scroll-margin:16px}#notice{color:#a23823}footer{padding:6px 0}summary{cursor:pointer}#examples button{padding:6px 10px;font-size:14px}#examples{gap:6px}@media(max-width:520px){main{padding:23px 0}nav a{font-size:13px}textarea{font-size:16px}.line{gap:7px}}
+</style>
+<header><nav><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5040da"/><path d="M7 18H12C20 18 16 9 24 9H28M12 18C20 18 16 27 24 27H28" fill="none" stroke="white" stroke-width="3"/><circle cx="26" cy="18" r="2.5" fill="#bee971"/></svg>INTENT<a href="lab.html">Try the 20-second test ↗</a></nav></header>
+<main><h1>What could your team misread?</h1>
+<p>Paste a task. Pick what you mean. Copy a clearer version.</p>
+<section>
+<div class="line" id="examples"><label for="brief"><b>Your instruction</b></label><button class="push">Employee example</button><button>Ticket example</button></div>
+<textarea id="brief" rows="4" maxlength="1200" placeholder="Paste an English task here…"></textarea>
+<div class="line"><button class="primary" id="check">Check my task →</button><button hidden id="ai">Ask browser AI</button><button id="clear">Clear</button></div>
+<small id="note">Rule-based checks for rankings, deadlines, reports and spreadsheet tasks. Your text stays in this browser.</small>
+<div role="alert" id="notice"></div></section>
+<section hidden id="question" tabindex="-1" aria-live="polite">
+<div class="tag" id="step"></div><h2 id="title"></h2><p id="hint"></p>
+<div id="proof"></div><div id="choices" class="line"></div>
+<form id="custom"><input maxlength="180" id="answer" aria-labelledby="title" placeholder="Or type your answer here"><div class="line"><button type="button" id="back">← Back</button><button class="primary push" id="next">Next →</button></div></form>
+<div id="output"></div><div class="line" id="actions"><button id="edit">Change answers</button><button class="primary push" id="copy">Copy instruction</button></div></section>
+<footer><a href="lab.html">See how one instruction can return 3 or 5 tickets →</a></footer></main>
+<script src="engine.js"></script><script src="clarify.js"></script><script src="flow.js"></script></html>

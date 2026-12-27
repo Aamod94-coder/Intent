@@ -4,8 +4,20 @@
 
 INTENT executes both readings on real rows. A manager can inspect the different IDs, confirm a rule, generate clearer wording and check an ordered answer from a person or AI. Built by Aamod Agrawal with ChatGPT assistance. MIT licence.
 
-## Try it in a minute
-Open dist/index.html directly in a modern browser. No install, accounts, backend or API key. For GitHub Pages use the root index.html redirect and publish main from the repository root.
+[Open INTENT](https://aamod94-coder.github.io/Intent/) · [Run the spreadsheet challenge](https://aamod94-coder.github.io/Intent/lab.html) · [Read the study](INTENT-Research.pdf)
+
+## Clarify an instruction
+
+1. Choose Ticket example and Check my task. See both ID lists computed on a seven-ticket sample. Choose a rule and copy the revision.
+2. Choose Employee example and Check my task. Tap a suggestion or type a short answer and select Next. Back lets you revise a decision. Changing the source starts a fresh check.
+3. Try a fully specified task like “Email HR a PDF report of the top 10 employees by sales who joined in the last 30 days by 1 Jan 2027 at 5 PM IST.” No extra question is needed under the supported checks.
+
+The standard check uses English patterns for rankings, recency, delivery, deadlines, duplicates and selection order. It can miss details and misread unusual wording, multiple deadlines and free text. Read the result before copying. It does not fetch employee data or send reports. For actual execution use the spreadsheet lab. Run node clarify-test.cjs for round-trip tests.
+
+Ask browser AI is optional and only appears if the browser reports an installed, available LanguageModel. It uses the browser Prompt API to suggest questions with matching quotes. User answers become additional sentences. No hosted model is required. Real model output has not been validated. The static release does not use IRYS or the optional Worker.
+
+## Try the spreadsheet lab in a minute
+Open dist/index.html directly in a modern browser. No install, accounts, backend or API key. The gh-pages branch serves the contents of dist at its root. Select the 20-second test to open the spreadsheet lab.
 1. Open Test rows. Review queue shows 3 vs 5. Choose B if the target is five eligible tickets. Retest compares the selected rule with an independently written implementation of that rule.
 2. Check answer → enter T101,T102,T104 as a manual example. T106 and T107 are missing. Repeat with Revised and T101,T102,T104,T106,T107. Compare the two records. These are example inputs, not measured reader performance.
 3. Choose Hidden disagreement. A and B agree until you preview a swap of rows 5 and 6. No original data is changed.
@@ -26,14 +38,14 @@ Record author intent before sharing. Randomly assign different readers to origin
 Future work could support multiple filters, importing versioned tests and opt-in model connectors. Contributions welcome with a failing synthetic test and explanation. Never include workplace data.
 
 ## Release 2
-[Try the challenge](https://intent-lab-aamod-27.creamydew7.chatgpt.site). Pick a reading before inspecting the alternatives. Test rows opens the spreadsheet comparison. Review instructions matches character trigrams against English examples and collects clarifications. Rank & filter compares top/bottom N with a threshold, with input-order tie breaks. Only one condition is supported at a time.
+[Try the challenge](https://aamod94-coder.github.io/Intent/lab.html). Pick a reading before inspecting the alternatives. Test rows opens the spreadsheet comparison. Rank & filter compares top/bottom N with a threshold, with input-order tie breaks. Only one condition is supported at a time.
 
 After confirming a rule, Predict & execute runs a small naive Bayes classifier trained in the browser on 38 authored phrases. It uses number-normalised English word n-grams and can abstain. It only predicts order. Counts and predicates are taken from the form. Do not infer correctness from a prediction. The static challenge has no hosted LLM. The synthetic study measures neither model performance nor human behaviour.
 
 Run node verify.mjs for numerical tests and mocked server contracts. Run node probes.mjs to reproduce probes.csv. These are informal development examples, including near-paraphrases and ambiguous labels selected by the developer. They are not independent validation. See SECURITY.md for boundaries.
 
 ## Optional Cloudflare deployment
-With Node 24, a dedicated free Workers account and permission to enable Workers AI, set a unique Worker name and unused rate namespace in wrangler.jsonc. Run npx wrangler@4 login and npx wrangler@4 deploy from this directory. No keys belong in source. Verify /api/status, then try Get AI review and Test original with synthetic data. Check actual quota and provider terms before sharing. Do not enable paid usage unintentionally. The integration is contract-tested with mocks only.
+With Node 24, a dedicated free Workers account and permission to enable Workers AI, set a unique Worker name and unused rate namespace in wrangler.jsonc. Run npx wrangler@4 login and npx wrangler@4 deploy from this directory. No keys belong in source. Verify /api/status, then try Test original with synthetic data. Check actual quota and provider terms before sharing. Do not enable paid usage unintentionally. The integration is contract-tested with mocks only.
 
 Architecture: static HTML, CSS and JavaScript → optional same-origin Worker → Workers AI. The Worker requests one review or three readings from the same model, validates structured responses and retries once for invalid structure. Execution happens in the browser. No code from a model is run. The three calls are not three different models. A refusal or failed call is not a successful test. Resetting the page clears the interface. External answer logs are separate from cloud results.
 

@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict')
-const w=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{runScripts:'outside-only'}).window
+const w=new JSDOM(fs.readFileSync('dist/lab.html','utf8'),{runScripts:'outside-only'}).window
 w.scrollTo=()=>{}
 const $=id=>w.document.getElementById(id),click=id=>$(id).click()
 w.eval(['engine','app','lab','reader','tools'].map(x=>fs.readFileSync('dist/'+x+'.js','utf8')).join('\n;\n'))

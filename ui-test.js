@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom'),fs=require('node:fs'),A=require('node:assert/strict')
-const w=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{runScripts:'outside-only'}).window
+const w=new JSDOM(fs.readFileSync('dist/lab.html','utf8'),{runScripts:'outside-only'}).window
 w.HTMLDialogElement.prototype.showModal=function(){this.open=true}
 w.HTMLDialogElement.prototype.close=function(){this.open=false}
 const $=id=>w.document.getElementById(id),click=id=>$(id).click(),txt=id=>$(id).textContent
