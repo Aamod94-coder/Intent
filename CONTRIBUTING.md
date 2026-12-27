@@ -1,1 +1,0 @@
-Use Node 24. Run the checks in .github/workflows/check.yml. Include a minimal synthetic failing example, expected ordered IDs, and observed results. Avoid real client data. Add a regression test and explain any change to matching, ranking, privacy or model interpretation.
